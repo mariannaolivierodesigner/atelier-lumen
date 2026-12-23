@@ -390,7 +390,7 @@ function GestioneStaff() {
                 <button
                   type="button"
                   aria-label={`Elimina l'assenza di ${staffName(a.staff_id)}`}
-                  onClick={() => deleteAbsenceMutation.mutate(a.id)}
+                  onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteAbsenceMutation.mutate(a.id)}
                   className="inline-flex min-h-11 items-center rounded-md border border-border px-4"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />

@@ -225,7 +225,7 @@ function Listino() {
                 <button
                   type="button"
                   aria-label={`Elimina categoria ${c.name}`}
-                  onClick={() => deleteCategoryMutation.mutate(c.id)}
+                  onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteCategoryMutation.mutate(c.id)}
                   className="text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 className="size-3.5" aria-hidden />
@@ -346,7 +346,7 @@ function Listino() {
                 <button
                   type="button"
                   aria-label={`Elimina ${s.name}`}
-                  onClick={() => deleteServiceMutation.mutate(s.id)}
+                  onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteServiceMutation.mutate(s.id)}
                   className="text-muted-foreground hover:text-destructive"
                 >
                   <Trash2 className="size-4" aria-hidden />

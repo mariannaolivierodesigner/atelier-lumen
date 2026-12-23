@@ -351,7 +351,7 @@ function Crm() {
                     Modifica
                   </button>
                   <button
-                    onClick={() => deleteMutation.mutate({ data: { id: selected.id } })}
+                    onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteMutation.mutate({ data: { id: selected.id } })}
                     className="inline-flex items-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm text-destructive"
                   >
                     <Trash2 className="size-4" aria-hidden="true" />

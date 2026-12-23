@@ -426,7 +426,7 @@ function Chiusure() {
                 <button
                   type="button"
                   aria-label={`Elimina la chiusura ${c.reason}`}
-                  onClick={() => deleteMutation.mutate(c.id)}
+                  onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteMutation.mutate(c.id)}
                   className="inline-flex min-h-11 items-center rounded-md border border-border px-4"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
@@ -590,7 +590,7 @@ function Chiusure() {
                       <button
                         type="button"
                         aria-label={`Elimina turno di ${s.full_name} il ${WEEKDAYS[sh.weekday]}`}
-                        onClick={() => deleteShiftMutation.mutate(sh.id)}
+                        onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteShiftMutation.mutate(sh.id)}
                         className="text-destructive"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
@@ -795,7 +795,7 @@ function Chiusure() {
                 <button
                   type="button"
                   aria-label={`Elimina l'assenza di ${staffName(a.staff_id)}`}
-                  onClick={() => deleteAbsenceMutation.mutate(a.id)}
+                  onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteAbsenceMutation.mutate(a.id)}
                   className="inline-flex min-h-11 items-center rounded-md border border-border px-4"
                 >
                   <Trash2 className="size-4" aria-hidden="true" />

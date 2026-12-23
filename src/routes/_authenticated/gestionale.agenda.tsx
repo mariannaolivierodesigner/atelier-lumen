@@ -18,6 +18,7 @@ function Agenda() {
   const queryClient = useQueryClient();
   const move = useServerFn(rescheduleBooking);
   const [day, setDay] = useState(() => new Date());
+  const [operator, setOperator] = useState("tutti");
   const [dragging, setDragging] = useState<string | null>(null);
 
   const mutation = useMutation({
@@ -34,7 +35,10 @@ function Agenda() {
   const columns = data.staff.length > 0 ? data.staff : [{ id: "none", full_name: "Agenda" }];
 
   const dayBookings = data.bookings.filter(
-    (b) => isoDay(new Date(b.starts_at)) === dayKey && b.status !== "cancelled",
+    (b) =>
+      isoDay(new Date(b.starts_at)) === dayKey &&
+      b.status !== "cancelled" &&
+      (operator === "tutti" || b.staff_id === operator),
   );
 
   function shiftDay(delta: number) {
@@ -95,6 +99,20 @@ function Agenda() {
       <p className="hidden text-sm text-muted-foreground lg:block">
         Trascina un appuntamento su un'altra fascia oraria o su un altro operatore per spostarlo.
       </p>
+
+      <select
+        aria-label="Filtra per operatore"
+        value={operator}
+        onChange={(e) => setOperator(e.target.value)}
+        className="h-12 w-full rounded-md border border-border bg-background px-3 text-base md:w-72"
+      >
+        <option value="tutti">Tutti gli operatori</option>
+        {data.staff.map((s) => (
+          <option key={s.id} value={s.id}>
+            {s.full_name}
+          </option>
+        ))}
+      </select>
 
       <ul className="space-y-3 lg:hidden">
         {[...dayBookings]
