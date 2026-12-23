@@ -107,16 +107,16 @@ function BackOfficeLayout() {
             </button>
           </div>
         </div>
-        <div className="shell flex gap-1 overflow-x-auto pb-1">
+        <div className="shell grid grid-cols-4 gap-1 pb-3 lg:flex lg:overflow-x-auto lg:pb-1">
           {NAV.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.exact }}
-              className="inline-flex items-center gap-2 rounded-t-md border-b-2 border-transparent px-4 py-3 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "border-primary text-foreground" }}
+              className="flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-t-md border-b-2 border-transparent px-1 py-2 text-center text-xs lg:min-h-0 lg:flex-row lg:gap-2 lg:px-4 lg:py-3 lg:text-sm lg:whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
+              activeProps={{ className: "border-primary text-foreground max-lg:bg-secondary" }}
             >
-              <item.icon className="size-4" aria-hidden="true" />
+              <item.icon className="size-4 shrink-0" aria-hidden="true" />
               {item.label}
             </Link>
           ))}

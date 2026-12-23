@@ -108,13 +108,13 @@ function StoricoPage() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Cerca per elemento o autore"
           aria-label="Cerca nello storico"
-          className="input-base w-72"
+          className="input-base w-full md:w-72"
         />
         <select
           value={entity}
           onChange={(e) => setEntity(e.target.value)}
           aria-label="Filtra per tipo di elemento"
-          className="input-base w-56"
+          className="input-base w-full md:w-56"
         >
           <option value="all">Tutti gli elementi</option>
           {Object.entries(ENTITY_LABEL).map(([value, label]) => (
