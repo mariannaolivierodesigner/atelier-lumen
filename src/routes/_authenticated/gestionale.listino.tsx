@@ -328,7 +328,7 @@ function Listino() {
                 {formatDuration(s.duration_minutes)}
               </span>
               <span className="w-24 text-right text-sm">{formatPrice(s.price_cents)}</span>
-              <span className="flex gap-1.5">
+              <span className="flex flex-wrap gap-1.5">
                 <Badge on={s.is_active} label={s.is_active ? "Sul sito" : "Nascosto"} />
                 <Badge
                   on={s.is_bookable}
