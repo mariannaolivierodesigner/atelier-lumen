@@ -3,6 +3,12 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
+  pendingMs: 0,
+  pendingComponent: () => (
+    <p role="status" className="flex min-h-dvh items-center justify-center text-sm">
+      Caricamento del gestionale…
+    </p>
+  ),
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) throw redirect({ to: "/auth" });

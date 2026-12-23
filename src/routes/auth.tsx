@@ -27,8 +27,8 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState(DEMO_EMAIL);
-  const [password, setPassword] = useState(DEMO_PASSWORD);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -65,12 +65,7 @@ function AuthPage() {
         <h1 className="mt-3 text-3xl">Accesso demo al gestionale</h1>
         <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
           <p className="font-semibold">Accesso demo, non serve registrarsi</p>
-          <p className="mt-2 break-all">
-            Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
-          </p>
-          <p className="mt-1">
-            Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
-          </p>
+<p className="mt-2 text-muted-foreground">Un clic e sei dentro. I dati sono di prova.</p>
             <button
               type="button"
               onClick={() => signIn(DEMO_EMAIL, DEMO_PASSWORD)}
@@ -81,7 +76,9 @@ function AuthPage() {
             </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        <details className="mt-6">
+<summary className="cursor-pointer py-3 text-sm underline underline-offset-4">Accesso riservato allo staff</summary>
+<form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div>
             <label htmlFor="email" className="text-sm text-muted-foreground">
               Email di lavoro
@@ -119,6 +116,7 @@ function AuthPage() {
             {busy ? "Attendi…" : "Entra"}
           </button>
         </form>
+</details>
       </div>
     </div>
   );

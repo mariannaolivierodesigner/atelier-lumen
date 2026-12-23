@@ -53,6 +53,11 @@ export function SiteFooter({ name, locations }: { name: string; locations: Locat
         <span className="text-xl text-foreground" style={{ fontFamily: LOGO }}>{name}</span>
         <span>© {new Date().getFullYear()} {name} · Tutti i diritti riservati.</span>
       </div>
-    </footer>
+    <div className="mx-auto w-full max-w-6xl px-5 py-6 text-center">
+        <a href="/auth" className="inline-flex min-h-12 items-center justify-center rounded-full border border-current px-6 text-sm font-semibold">
+          Entra nella demo del gestionale
+        </a>
+      </div>
+      </footer>
   );
 }

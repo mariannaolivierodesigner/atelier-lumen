@@ -1,0 +1,39 @@
+{
+  "redirects": [
+    {
+      "source": "/login",
+      "destination": "/auth",
+      "permanent": false
+    },
+    {
+      "source": "/accedi",
+      "destination": "/auth",
+      "permanent": false
+    },
+    {
+      "source": "/registrati",
+      "destination": "/auth",
+      "permanent": false
+    },
+    {
+      "source": "/register",
+      "destination": "/auth",
+      "permanent": false
+    },
+    {
+      "source": "/demo",
+      "destination": "/auth",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "/auth",
+      "permanent": false
+    },
+    {
+      "source": "/staff",
+      "destination": "/auth",
+      "permanent": false
+    }
+  ]
+}
