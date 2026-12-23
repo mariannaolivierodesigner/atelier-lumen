@@ -583,7 +583,7 @@ function Chiusure() {
                             endTime: sh.end_time.slice(0, 5),
                           })
                         }
-                        className="underline underline-offset-2"
+                        className="inline-flex min-h-11 items-center px-2 underline underline-offset-2"
                       >
                         Modifica
                       </button>
@@ -591,7 +591,7 @@ function Chiusure() {
                         type="button"
                         aria-label={`Elimina turno di ${s.full_name} il ${WEEKDAYS[sh.weekday]}`}
                         onClick={() => window.confirm("Eliminare? L’operazione non si può annullare.") && deleteShiftMutation.mutate(sh.id)}
-                        className="text-destructive"
+                        className="inline-flex size-11 items-center justify-center text-destructive"
                       >
                         <Trash2 className="size-3.5" aria-hidden="true" />
                       </button>
