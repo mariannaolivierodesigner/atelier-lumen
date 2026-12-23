@@ -65,21 +65,20 @@ function AuthPage() {
         <h1 className="mt-3 text-3xl">Accesso demo al gestionale</h1>
         <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
           <p className="font-semibold">Accesso demo, non serve registrarsi</p>
-            <button
-              type="button"
-              onClick={() => signIn(DEMO_EMAIL, DEMO_PASSWORD)}
-              disabled={busy}
-              className="mt-3 min-h-12 w-full cursor-pointer rounded-xl bg-foreground px-4 py-3 text-base font-semibold text-background disabled:opacity-60"
-            >
-              {busy ? "Accesso in corso…" : "Entra nella demo"}
-            </button>
-            <p className="mt-3 opacity-70">Un tocco e sei dentro. Dati di accesso:</p>
           <p className="mt-2 break-all">
             Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
           </p>
           <p className="mt-1">
             Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
           </p>
+            <button
+              type="button"
+              onClick={() => signIn(DEMO_EMAIL, DEMO_PASSWORD)}
+              disabled={busy}
+              className="mt-4 min-h-12 w-full cursor-pointer rounded-xl bg-foreground px-4 py-3 text-base font-semibold text-background disabled:opacity-60"
+            >
+              {busy ? "Accesso in corso…" : "Entra nella demo"}
+            </button>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
