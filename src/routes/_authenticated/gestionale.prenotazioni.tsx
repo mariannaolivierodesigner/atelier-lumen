@@ -145,7 +145,7 @@ function Bookings() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cerca per nome o email"
-          className="min-w-56 flex-1 rounded-md border border-input bg-background px-4 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="w-full rounded-md md:w-auto md:min-w-56 md:flex-1 border border-input bg-background px-4 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         <label className="sr-only" htmlFor="filtro-trattamento">
           Filtra per trattamento
@@ -154,7 +154,7 @@ function Bookings() {
           id="filtro-trattamento"
           value={serviceFilter}
           onChange={(e) => setServiceFilter(e.target.value)}
-          className="rounded-md border border-input bg-background px-3 py-2.5 text-sm"
+          className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm md:w-auto"
         >
           <option value="all">Tutti i trattamenti</option>
           {data.services.map((s) => (
@@ -163,7 +163,7 @@ function Bookings() {
             </option>
           ))}
         </select>
-        <label className="sr-only" htmlFor="filtro-giorno">
+        <label className="w-full text-xs text-muted-foreground md:w-auto" htmlFor="filtro-giorno">
           Filtra per giorno
         </label>
         <input
@@ -171,7 +171,7 @@ function Bookings() {
           type="date"
           value={dayFilter}
           onChange={(e) => setDayFilter(e.target.value)}
-          className="rounded-md border border-input bg-background px-3 py-2.5 text-sm"
+          className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm md:w-auto"
         />
         {dayFilter && (
           <button
@@ -185,7 +185,7 @@ function Bookings() {
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-background">
-        <table className="w-full min-w-3xl text-left text-sm">
+        <table className="table-cards w-full text-left text-sm md:min-w-3xl">
           <thead className="border-b border-border text-xs tracking-wider text-muted-foreground uppercase">
             <tr>
               <th className="px-5 py-4 font-normal">Quando</th>
@@ -207,7 +207,7 @@ function Bookings() {
               const totalPrice = bookingServices.reduce((sum, s) => sum + s.priceCents, 0);
               return (
                 <tr key={b.id}>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Quando" className="px-5 py-4 align-top">
                     <p className="capitalize">{dayFmt.format(start)}</p>
                     <p className="text-xs text-muted-foreground">
                       {timeFmt.format(start)} · {b.duration_minutes} min
@@ -216,30 +216,30 @@ function Bookings() {
                       {locationById.get(b.location_id ?? "")?.name ?? ""}
                     </p>
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Cliente" className="px-5 py-4 align-top">
                     <p>{b.customer_name}</p>
                     <p className="text-xs text-muted-foreground">{b.customer_email}</p>
                     {b.customer_phone && (
                       <p className="text-xs text-muted-foreground">{b.customer_phone}</p>
                     )}
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Trattamento" className="px-5 py-4 align-top">
                     <p>{names.length > 0 ? names.join(" + ") : "—"}</p>
                     {totalPrice > 0 && (
                       <p className="text-xs text-muted-foreground">{formatPrice(totalPrice)}</p>
                     )}
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Operatore" className="px-5 py-4 align-top">
                     {b.staff_id ? (staffById.get(b.staff_id)?.full_name ?? "—") : "Da assegnare"}
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Stato" className="px-5 py-4 align-top">
                     <span
                       className={`inline-block rounded-full px-3 py-1 text-xs whitespace-nowrap ${STATUS_CLASS[b.status as BookingStatus]}`}
                     >
                       {STATUS_LABEL[b.status as BookingStatus] ?? b.status}
                     </span>
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Promemoria" className="px-5 py-4 align-top">
                     {b.status === "confirmed" ? (
                       <div>
                         <div className="flex gap-2">
@@ -286,7 +286,7 @@ function Bookings() {
                       <span className="text-xs text-muted-foreground">—</span>
                     )}
                   </td>
-                  <td className="px-5 py-4 align-top">
+                  <td data-label="Azioni" className="px-5 py-4 align-top">
                     <label className="sr-only" htmlFor={`stato-${b.id}`}>
                       Cambia stato
                     </label>
