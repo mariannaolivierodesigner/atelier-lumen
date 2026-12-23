@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
+const DEMO_EMAIL = "mariannaolivierodesigner+demo@gmail.com";
+const DEMO_PASSWORD = "DemoAccesso2026";
+
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
@@ -24,9 +27,8 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO_EMAIL);
+  const [password, setPassword] = useState(DEMO_PASSWORD);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -39,39 +41,14 @@ function AuthPage() {
     event.preventDefault();
     setBusy(true);
     try {
-      if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { emailRedirectTo: `${window.location.origin}/gestionale` },
-        });
-        if (error) throw error;
-        if (!data.session) {
-          toast.success("Ti abbiamo inviato una mail di conferma. Controlla la casella.");
-          return;
-        }
-      } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-      }
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
       navigate({ to: "/gestionale", replace: true });
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Accesso non riuscito");
     } finally {
       setBusy(false);
     }
-  }
-
-  async function handleGoogle() {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: `${window.location.origin}/gestionale` },
-    });
-    if (error) {
-      toast.error("Accesso con Google non riuscito");
-    }
-    // In caso di successo, Supabase reindirizza automaticamente a Google e poi
-    // di nuovo qui: non c'è altro da fare in questa funzione.
   }
 
   return (
@@ -81,9 +58,19 @@ function AuthPage() {
           Atelier Lumen
         </Link>
         <p className="eyebrow mt-6">Area riservata</p>
-        <h1 className="mt-3 text-3xl">
-          {mode === "signin" ? "Accedi al gestionale" : "Crea il tuo accesso"}
-        </h1>
+        <h1 className="mt-3 text-3xl">Accesso demo al gestionale</h1>
+        <div className="mt-6 rounded-xl border border-dashed border-current/30 p-4 text-sm">
+          <p className="font-semibold">Accesso demo, non serve registrarsi</p>
+          <p className="mt-2 break-all">
+            Email: <span className="select-all font-mono">{DEMO_EMAIL}</span>
+          </p>
+          <p className="mt-1">
+            Password: <span className="select-all font-mono">{DEMO_PASSWORD}</span>
+          </p>
+          <p className="mt-2 opacity-70">
+            I campi sono già compilati: basta premere il pulsante di accesso.
+          </p>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div>
@@ -109,7 +96,7 @@ function AuthPage() {
               type="password"
               required
               minLength={8}
-              autoComplete={mode === "signin" ? "current-password" : "new-password"}
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="mt-2 w-full rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -120,34 +107,9 @@ function AuthPage() {
             disabled={busy}
             className="w-full rounded-md bg-primary px-5 py-3 text-sm text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
           >
-            {busy ? "Attendi…" : mode === "signin" ? "Entra" : "Registrati"}
+            {busy ? "Attendi…" : "Entra"}
           </button>
         </form>
-
-        <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="h-px flex-1 bg-border" />
-          oppure
-          <span className="h-px flex-1 bg-border" />
-        </div>
-
-        <button
-          type="button"
-          onClick={handleGoogle}
-          className="w-full rounded-md border border-border px-5 py-3 text-sm transition-colors hover:bg-accent"
-        >
-          Continua con Google
-        </button>
-
-        <p className="mt-6 text-sm text-muted-foreground">
-          {mode === "signin" ? "Non hai ancora un accesso?" : "Hai già un accesso?"}{" "}
-          <button
-            type="button"
-            onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="text-foreground underline underline-offset-4"
-          >
-            {mode === "signin" ? "Registrati" : "Accedi"}
-          </button>
-        </p>
       </div>
     </div>
   );
