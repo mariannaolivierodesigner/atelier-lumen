@@ -38,6 +38,20 @@ export function weekdayOf(day: string) {
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 }
 
+/** Festività italiane: lo studio è chiuso. `day` è YYYY-MM-DD. */
+export function isHoliday(day: string) {
+  const [y, m, d] = day.split("-").map(Number) as [number, number, number];
+  const fixed = ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-25", "12-26"];
+  if (fixed.includes(day.slice(5))) return true;
+  // Lunedì dell'Angelo (calcolo gregoriano della Pasqua)
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const monday = new Date(Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 2));
+  return monday.getUTCMonth() + 1 === m && monday.getUTCDate() === d;
+}
+
 /** Prossimi `count` giorni prenotabili (esclude la domenica), a partire da domani. */
 export function nextDays(count: number, from: Date = new Date()) {
   const out: Date[] = [];
@@ -46,7 +60,7 @@ export function nextDays(count: number, from: Date = new Date()) {
   for (let i = 1; out.length < count && i < count * 3 + 14; i++) {
     const day = new Date(base);
     day.setDate(base.getDate() + i);
-    if (day.getDay() !== 0) out.push(day);
+    if (day.getDay() !== 0 && !isHoliday(ymd(day))) out.push(day);
   }
   return out;
 }
@@ -58,7 +72,7 @@ export function closuresForLocation<T extends Closure>(closures: T[], locationId
 
 /** Vero se la data (YYYY-MM-DD) cade dentro un periodo di chiusura, estremi inclusi. */
 export function isClosedOn(closures: Closure[], day: string) {
-  return closures.some((c) => day >= c.start_date && day <= c.end_date);
+  return isHoliday(day) || closures.some((c) => day >= c.start_date && day <= c.end_date);
 }
 
 /** Slot compatibili con le regole del giorno e con la durata piena del trattamento. */

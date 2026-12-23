@@ -26,12 +26,18 @@ const fullName = (i: number) => PEOPLE[i % 8]!.join(" ");
 const mail = (i: number) => `${PEOPLE[i % 8]!.join(".").toLowerCase()}@demo.example.com`;
 const phone = (i: number) => `+39 000 000 00${String(i + 1).padStart(2, "0")}`;
 
+const closed = (d: Date) =>
+  d.getDay() === 0 ||
+  ["01-01", "01-06", "04-25", "05-01", "06-02", "08-15", "11-01", "12-08", "12-25", "12-26"].includes(
+    `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
+  );
+
 function at(offset: number, hour = 9, minute = 0) {
   const d = new Date();
-  if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+  while (closed(d)) d.setDate(d.getDate() + 1);
   for (let left = Math.abs(offset); left > 0; ) {
     d.setDate(d.getDate() + Math.sign(offset));
-    if (d.getDay() !== 0) left--;
+    if (!closed(d)) left--;
   }
   d.setHours(hour, minute, 0, 0);
   return d;

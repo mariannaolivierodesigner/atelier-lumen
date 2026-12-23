@@ -166,6 +166,14 @@ function RootComponent() {
         </div>
       )}
       <Toaster position="top-center" />
+      <div
+        role="note"
+        className="pointer-events-none fixed inset-x-0 bottom-2 z-[100] flex justify-center px-3"
+      >
+        <span className="rounded-full bg-black/85 px-3 py-1.5 text-center text-[11px] leading-tight text-white shadow-lg ring-1 ring-white/20">
+          Demo: nomi, recensioni e dati sono di esempio.
+        </span>
+      </div>
     </QueryClientProvider>
   );
 }

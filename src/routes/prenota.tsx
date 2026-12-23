@@ -78,6 +78,14 @@ function Prenota() {
     [data.services],
   );
   const location = data.locations.find((l) => l.id === locationId) ?? null;
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<string | null>(null);
+  const shownServices = bookableServices.filter(
+    (s) =>
+      (!category || s.category_id === category) &&
+      s.name.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+
   const selectedServices = useMemo(
     () => data.services.filter((s) => serviceIds.includes(s.id)),
     [data.services, serviceIds],
@@ -371,8 +379,32 @@ function Prenota() {
             <div className="space-y-10">
               <fieldset>
                 <legend className="mb-5 text-2xl">Scegli uno o più trattamenti</legend>
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Cerca un trattamento"
+                  aria-label="Cerca un trattamento"
+                  className="mb-3 h-12 w-full rounded-lg border border-border bg-background px-4 text-base"
+                />
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {[{ id: null, name: "Tutti" }, ...data.categories.filter((c) => bookableServices.some((s) => s.category_id === c.id))].map((c) => (
+                    <button
+                      key={c.id ?? "tutti"}
+                      type="button"
+                      aria-pressed={category === c.id}
+                      onClick={() => setCategory(c.id)}
+                      className={`min-h-11 rounded-full border px-4 py-2 text-sm ${category === c.id ? "border-accent bg-accent/10" : "border-border"}`}
+                    >
+                      {c.name}
+                    </button>
+                  ))}
+                </div>
                 <div className="space-y-3">
-                  {bookableServices.map((s) => {
+                  {shownServices.length === 0 && (
+                    <p className="text-sm text-muted-foreground">Nessun trattamento trovato.</p>
+                  )}
+                  {shownServices.map((s) => {
                     const checked = serviceIds.includes(s.id);
                     return (
                       <button
