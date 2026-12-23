@@ -92,11 +92,45 @@ function Agenda() {
         </div>
       </div>
 
-      <p className="text-sm text-muted-foreground">
+      <p className="hidden text-sm text-muted-foreground lg:block">
         Trascina un appuntamento su un'altra fascia oraria o su un altro operatore per spostarlo.
       </p>
 
-      <div className="overflow-x-auto rounded-lg border border-border bg-background">
+      <ul className="space-y-3 lg:hidden">
+        {[...dayBookings]
+          .sort((a, b) => a.starts_at.localeCompare(b.starts_at))
+          .map((b) => (
+            <li
+              key={b.id}
+              className="flex gap-4 rounded-lg border border-border bg-background p-4"
+            >
+              <span className="w-14 shrink-0 text-lg font-medium">
+                {timeFmt.format(new Date(b.starts_at))}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{b.customer_name}</p>
+                <p className="text-sm text-muted-foreground">
+                  {serviceById.get(b.service_id ?? "")?.name ?? "Trattamento"}
+                  {data.staff.find((s) => s.id === b.staff_id)
+                    ? ` · ${data.staff.find((s) => s.id === b.staff_id)!.full_name}`
+                    : ""}
+                </p>
+                <span
+                  className={`mt-2 inline-block rounded-full px-3 py-1 text-xs ${STATUS_CLASS[b.status as BookingStatus]}`}
+                >
+                  {STATUS_LABEL[b.status as BookingStatus]}
+                </span>
+              </div>
+            </li>
+          ))}
+        {dayBookings.length === 0 && (
+          <li className="rounded-lg border border-border bg-background p-5 text-sm text-muted-foreground">
+            Nessun appuntamento in questo giorno.
+          </li>
+        )}
+      </ul>
+
+      <div className="hidden overflow-x-auto rounded-lg border border-border bg-background lg:block">
         <div
           className="grid min-w-4xl"
           style={{ gridTemplateColumns: `5rem repeat(${columns.length}, minmax(12rem, 1fr))` }}
@@ -148,7 +182,7 @@ function Agenda() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+      <div className="hidden flex-wrap gap-3 text-xs text-muted-foreground lg:flex">
         {(Object.keys(STATUS_LABEL) as BookingStatus[]).map((s) => (
           <span key={s} className={`rounded-full px-3 py-1 ${STATUS_CLASS[s]}`}>
             {STATUS_LABEL[s]}

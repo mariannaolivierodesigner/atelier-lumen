@@ -1,3 +1,5 @@
+import { seedDemo } from "@/lib/demo-seed";
+import { useEffect } from "react";
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import {
@@ -41,6 +43,11 @@ function BackOfficeLayout() {
   const { data } = useSuspenseQuery(workspaceQuery);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  useEffect(() => {
+    seedDemo().then((added) => {
+      if (added) queryClient.invalidateQueries();
+    });
+  }, [queryClient]);
   const { canInstall, promptInstall } = useInstallPrompt();
 
   async function signOut() {
